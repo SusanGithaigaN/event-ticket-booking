@@ -13,8 +13,8 @@ export default function Events() {
   // ticket categories
   const ticketOptions = [
     { price: "Free", access: "REGULAR ACCESS", availability: "20/02" },
-    { price: "$150", access: "VIP ACCESS", availability: "20/52" },
-    { price: "$150", access: "VIP ACCESS", availability: "20/52" },
+    { price: "$50", access: "VIP ACCESS", availability: "20/52" },
+    { price: "$100", access: "VIP ACCESS", availability: "20/52" },
   ]
 
   // manage selected ticket & ticket nums
