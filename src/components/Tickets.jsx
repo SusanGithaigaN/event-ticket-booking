@@ -19,6 +19,24 @@ export default function Tickets() {
   const buttonsGroup = [
     { label: "Book Another Ticket", variant: "secondary", onClick: handleBookAnotherTicket },
     { label: "Download Ticket", href: "/", variant: "primary" },
+    { label: "Pay Now", variant: "primary", onClick: async () => {
+      // amount can be derived from ticketDetails; fallback to 1000
+      const amount = ticketDetails?.selectedTicket?.price || ticketDetails?.price || 1000;
+      try {
+        const data = await createInvoice(amount);
+        // try common fields for payment URL
+        const paymentUrl = data?.payment_url || data?.url || data?.checkout_url || data?.data?.payment_url || data?.data?.url;
+        if (paymentUrl) {
+          window.open(paymentUrl, '_blank');
+        } else {
+          alert('Invoice created. Check console for details.');
+          console.log('Create-invoice response:', data);
+        }
+      } catch (err) {
+        console.error('Payment error', err);
+        alert('Failed to create invoice. See console for details.');
+      }
+    } },
   ];
 
   // Retrieve ticket details from /events
@@ -41,6 +59,17 @@ export default function Tickets() {
       console.log("The user details are:", parsedUserData);
     }
   }, []);
+
+  const createInvoice = async (amount) => {
+    const res = await fetch('/api/bitnob/create-invoice', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount, currency: 'NGN', metadata: { eventId: '123' } })
+    });
+    const data = await res.json();
+    // data should contain payment URL or checkout info from Bitnob
+    return data;
+  };
 
   if (!ticketDetails) {
     return <NoTickets />;

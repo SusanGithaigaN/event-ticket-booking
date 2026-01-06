@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Events from './components/Events'
 import Details from './components/Details'
 import Tickets from './components/Tickets'
+import Invoice from './components/Invoice';
 
 function Footer() {
   return (
@@ -19,6 +20,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Events />} />
         <Route path="/details" element={<Details />} />
+        <Route path='/payouts' element={<Invoice />} />
         <Route path="/tickets" element={<Tickets />} />
       </Routes>
       <Footer />

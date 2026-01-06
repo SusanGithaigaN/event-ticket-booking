@@ -90,3 +90,38 @@ The **Conference Ticket Generator** is a React-based application designed to all
 - **State Management**: IndexedDB 
 - **Hosting**: Netlify
 ---
+
+## Bitnob Payment Integration (server + frontend)
+
+Quick guide to run the minimal Bitnob integration added to the repo.
+
+- Add the following to your `.env` (server-side secrets must not be committed):
+
+```env
+# server
+BITNOB_SECRET=sk.your_bitnob_secret_here
+BITNOB_WEBHOOK_SECRET=whsec.your_webhook_secret_optional
+FRONTEND_URL=http://localhost:5173
+BITNOB_CALLBACK_URL=https://yourdomain.com/payment-callback
+```
+
+- Install and run the server from the `server` folder:
+
+```bash
+cd server
+npm install
+npm run start
+```
+
+- Endpoints provided by the server:
+   - `POST /api/bitnob/create-invoice` — body: `{ amount, currency?, metadata? }` returns the Bitnob response (payment URL included when available).
+   - `GET /api/bitnob/verify?reference=...` — verify a payment by reference/id.
+   - `POST /api/bitnob/webhook` — webhook receiver (verifies HMAC SHA256 signature if `BITNOB_WEBHOOK_SECRET` is set).
+
+- Frontend: `src/components/Tickets.jsx` includes a `Pay Now` button that calls `POST /api/bitnob/create-invoice` and opens the returned payment URL in a new tab.
+
+Notes:
+- Confirm the exact Bitnob API paths (`/v1/invoices`) with Bitnob docs and adjust `server/index.js` if needed.
+- Keep `BITNOB_SECRET` and `BITNOB_WEBHOOK_SECRET` server-side only.
+- If testing webhooks locally, use a tool like `ngrok` to expose your server and set the callback/webhook URL in Bitnob dashboard.
+

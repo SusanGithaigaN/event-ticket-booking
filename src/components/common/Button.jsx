@@ -19,7 +19,7 @@ const Button = ({ buttons }) => {
                         onClick={button.onClick}
                         className={`w-32 lg:w-48 px-4 py-2 text-sm text-center ${button.variant === "primary"
                                 ? "text-gray-200 bg-[#24A0B5] hover:bg-[#6ad0e2]"
-                                : "text-gray-400 bg-transparent hover:bg-[#eaf8fb] border-1 border-[#24A0B5]"
+                                : "text-gray-400 bg-transparent hover:bg-[#eaf8fb] border border-[#24A0B5]"
                             } rounded-lg`}
                     >
                         {button.label}

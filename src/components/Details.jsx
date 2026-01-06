@@ -29,7 +29,7 @@ export default function Details() {
 
         localStorage.setItem('formData', JSON.stringify(formData));
         console.log('Form data stored in localStorage:', formData);
-        navigate('/tickets');
+        navigate('/payouts');
     };
 
     // Image upload. store as a Base64 string 
@@ -47,7 +47,7 @@ export default function Details() {
     // Navigation
     const ticketBtns = [
         { label: "Back", variant: "secondary", onClick: () => navigate(-1) },
-        { label: "Generate My Ticket", variant: "primary", onClick: handleSubmit },
+        { label: "Checkout", variant: "primary", onClick: handleSubmit },
     ];
 
     return (
